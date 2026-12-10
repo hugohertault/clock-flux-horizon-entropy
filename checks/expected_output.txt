@@ -1,0 +1,49 @@
+
+[1] Lemma in a local null frame (random boosts, random gradient norms)
+PASS slice volume crossing a null surface per unit X and per unit area = 1/|grad X| (max error 5.6e-15 over 2000 frames)
+
+[2] Static horizons, clocks of energy E: X = E t + psi(r), u^r = -sqrt(E^2 - f)
+PASS Schwarzschild, horizon r=2, E=1/2: flux per unit X = area
+PASS Schwarzschild, horizon r=2, E=1: flux per unit X = area
+PASS Schwarzschild, horizon r=2, E=3: flux per unit X = area
+PASS Reissner-Nordstrom Q=0.8M, horizon r=2/5, E=1/2: flux per unit X = area
+PASS Reissner-Nordstrom Q=0.8M, horizon r=2/5, E=1: flux per unit X = area
+PASS Reissner-Nordstrom Q=0.8M, horizon r=2/5, E=3: flux per unit X = area
+PASS Reissner-Nordstrom Q=0.8M, horizon r=8/5, E=1/2: flux per unit X = area
+PASS Reissner-Nordstrom Q=0.8M, horizon r=8/5, E=1: flux per unit X = area
+PASS Reissner-Nordstrom Q=0.8M, horizon r=8/5, E=3: flux per unit X = area
+PASS de Sitter, horizon r=7, E=1/2: flux per unit X = area
+PASS de Sitter, horizon r=7, E=1: flux per unit X = area
+PASS de Sitter, horizon r=7, E=3: flux per unit X = area
+PASS a clock with |grad X| = 3/2 gives A/(3/2): the unit norm is what makes the flux equal the area
+
+[3] Kerr-Newman, Doran coordinates
+PASS g^{tt} = -1: Doran time is a unit-norm clock
+PASS sqrt(-g) = rho^2 sin(theta)
+   sqrt(-g)|u^r| = sqrt(a**2 + r**2)*sqrt(2*M*r - Q**2)*Abs(sin(theta))
+PASS the angular dependence cancels: sqrt(-g)|u^r| = sin(theta) sqrt((2Mr-Q^2)(r^2+a^2))
+PASS M=1 a=0.5 Q=0: flux/A = 1.000000000000
+PASS M=1 a=0.9 Q=0.3: flux/A = 1.000000000000
+PASS M=1 a=0.6 Q=0.7: flux/A = 1.000000000000
+PASS M=1 a=0.999 Q=0: flux/A = 1.000000000000
+
+[4] Chronon
+   l = l_P                        tau_* = 3.2899 t_P = 1.774e-43 s ; tau_q = 2.0000 t_P ; ratio = 1.6449
+   l = sqrt(8 pi) l_P (reduced)   tau_* = 414.5131 t_P = 2.235e-41 s ; tau_q = 10.0265 t_P ; ratio = 41.3417
+PASS with l = l_P: tau_* = pi^2/3 t_P and tau_*/tau_q = pi^2/6 = zeta(2)
+
+[5] Primitive pairs
+PASS density of coprime pairs in [-2000,2000]^2 = 0.60799  (6/pi^2 = 0.60793)
+   cells of 1..1      quanta: created fraction = 1.0000
+   cells of 1..2      quanta: created fraction = 0.5556
+   cells of 1..5      quanta: created fraction = 0.5400
+   cells of 1..10     quanta: created fraction = 0.5028
+   cells of 1..100    quanta: created fraction = 0.5914
+   cells of 1..1000   quanta: created fraction = 0.6066
+   cells of 1..10000  quanta: created fraction = 0.6078
+PASS primitive fraction tends to 6/pi^2 only for cells of >~ 10^3 quanta
+PASS a one-quantum cell, (1,0) or (0,1), is always primitive: coefficient 6/pi^2 of S, not 1/4
+PASS deg(g o h) = deg g * deg h: a pair (dm,dn) is realised by a common map of degree d followed by maps of degrees m,n
+   a cell of 10^3 four-quanta has linear size (10^3 v4)^(1/4) = 12.7 l_P
+
+ALL CHECKS PASS

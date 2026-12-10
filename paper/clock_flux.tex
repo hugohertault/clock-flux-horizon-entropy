@@ -1,0 +1,415 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\theoremstyle{definition}
+\newtheorem{hypothesis}{Hypothesis}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\ellP}{\ell_{\rm P}}
+\newcommand{\tP}{t_{\rm P}}
+
+\title{A clock-flux identity for null hypersurfaces\\ and a single time quantum for horizon entropy}
+\author{Hugo Hertault\\[2pt]\small Independent researcher, Tahiti, French Polynesia}
+\date{\small December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Let $X$ be a scalar field with unit timelike gradient, $g^{ab}\nabla_aX\nabla_bX=-1$, as in mimetic gravity and in the
+Lorentzian volume quantisation of Chamseddine, Connes and Mukhanov, where the proper volume of every slice $X=$ const is an integer
+multiple of $v_q\ell^3$ with $v_q=4\pi^2/3$. We prove that the proper slice volume crossing any null hypersurface, per unit
+$X$, equals the area of its cross-section, pointwise and exactly, with no assumption of symmetry or stationarity; for a gradient of norm
+$N$ the rate is $\int dA/N$. We check the identity explicitly for Schwarzschild, Reissner--Nordström and de Sitter horizons with clocks
+of any energy, and for every Kerr--Newman black hole in Doran's coordinates, where the angular dependence cancels exactly. Counted in
+quanta, the Bekenstein--Hawking entropy of every null surface is then the number of quanta that cross it in one clock interval
+$\tau_*=v_q\ell^3/(4\ellP^2c)$, equal to $(\pi^2/3)\,\tP$ if $\ell=\ellP$: the factor $1/4$ of all horizons is reduced to one
+relation between a quantum of volume and a quantum of time, and Jacobson's argument turns it into an expression of Newton's constant.
+The construction has a natural time quantum, $\tau_q=v_4\ell/(v_qc)=2\ell/c$, and $\tau_*/\tau_q=(\pi^2/6)(\ell/\ellP)^2$. We discuss
+the two ways in which $\zeta(2)$ can be absorbed: a length unit $\ell=(\sqrt6/\pi)\,\ellP$, or $\ell=\ellP$ together with a rule by
+which only cells with coprime pairs of degrees create quanta, a rule that works only on cells of about $10^3$ quanta. We relate the
+result to the river model of horizons, to causal-link counting, where Dou and Sorkin found the same number $\pi^2/6$, and to earlier
+notions of a ``chronon''. Every number is checked by a script provided with the paper.
+\end{abstract}
+
+% =====================================================================================================
+\section{Introduction}
+
+The entropy of a black hole is a quarter of its horizon area in Planck units~\cite{Bekenstein1973,Hawking1975}. The same coefficient
+holds for every stationary black hole of general relativity, whatever its spin and charge, for the cosmological horizon of de Sitter
+space~\cite{GibbonsHawking1977}, and, in Jacobson's derivation of the Einstein equation, for every local Rindler horizon~\cite{Jacobson1995}.
+Microscopic derivations of the $1/4$ exist in particular settings, for supersymmetric black holes in string theory~\cite{StromingerVafa1996}
+and, with a fixed Immirzi parameter, in loop quantum gravity, but there is no derivation that gives the same number for all horizons at
+once.
+
+This paper starts from a field that is present in several approaches: a scalar $X$ whose gradient is a unit timelike vector,
+\begin{equation}
+g^{ab}\,\nabla_aX\,\nabla_bX=-1 .
+\label{eq:unit}
+\end{equation}
+In mimetic gravity it is the conformal mode of the metric written as a field, and its dust plays the role of dark matter~\cite{ChamseddineMukhanov2013,Chamseddine2014mimetic};
+in the Hamiltonian treatment of dust it is a physical clock~\cite{BrownKuchar1995}; and in the construction of Chamseddine, Connes and
+Mukhanov (CCM) it is \emph{required} by the quantisation of volume: in Lorentzian signature the proper volume of every slice $X=$ const
+is an integer number of quanta~\cite{CCMprl,CCMjhep}. We call $X$ the clock.
+
+Our main result is a kinematic identity (Lemma~\ref{lem:flux}): the proper volume of the clock's slices that crosses any null
+hypersurface per unit clock time equals the area of the cross-section. It holds pointwise and for every null surface, so it holds in
+particular for every Killing horizon, stationary or not. Physically, it says that a null surface moves at the speed of light with
+respect to every clock observer; what is new is the covariant statement, its exactness, and the fact that the unit norm~\eqref{eq:unit}
+is what makes it exact. Counted in the quanta of CCM, the identity turns the entropy of every horizon into the number of quanta that
+cross it in one universal clock interval $\tau_*$, which we call the \emph{chronon of the clock}. We then examine whether the
+construction supplies $\tau_*$, and what has to be assumed if it does.
+
+We mark clearly what is proved (Lemma~\ref{lem:flux}, Corollary~\ref{cor:examples}), what is a hypothesis (Hypothesis~\ref{hyp:count})
+and what is a conjecture (Conjecture~\ref{conj:primitive}). We use units $c=\hbar=1$ except where restored, $\ellP=\sqrt{G}$ and
+$\tP=\ellP$, and signature $(-,+,+,+)$.
+
+% =====================================================================================================
+\section{The clock and the quanta of volume}\label{sec:setup}
+
+In the construction of CCM~\cite{CCMprl,CCMjhep}, a compact Euclidean four-manifold is described by two maps $Y_\pm:M\to S^4$, and a
+higher analogue of the Heisenberg relation forces its volume to be quantised,
+\begin{equation}
+V_4=v_4\,\ell^4\,w,\qquad v_4=\frac{8\pi^2}{3},\qquad w=\deg Y_++\deg Y_-\in\mathbb Z,
+\label{eq:v4}
+\end{equation}
+so the manifold is assembled from $w$ unit four-spheres. In Lorentzian signature the five fields are split into one real field $X$ and
+four fields $Y^a$ on $S^3$. The volume condition then requires $X$ to satisfy~\eqref{eq:unit} (in their sign convention), and the proper
+volume of each slice $\Sigma_X$ is
+\begin{equation}
+\int_{\Sigma_X}\!\sqrt h\,d^3x=v_q\,\ell^3\,n,\qquad v_q=\frac{4\pi^2}{3},
+\label{eq:vq}
+\end{equation}
+with $n$ the winding number of $Y$ on the slice~\cite{CCMprl}. The length $\ell$ is the scale of the Dirac operator. CCM describe the
+quanta as having unit volume in Planck units, but they work with $8\pi G=1$, so the construction itself does not decide whether
+$\ell=\ellP$ or $\ell=\sqrt{8\pi}\,\ellP$; we keep $\ell$ free and come back to this point in Section~\ref{sec:quantum}, where it
+matters.
+
+Since a smooth map has a constant winding number, slices of different volume require the winding number to change, which happens at
+isolated points where $Y$ is not defined, as in the unwinding of a texture. A region whose slices grow therefore contains creation
+events of quanta. We only need the coarse-grained statement: on scales large compared with $\ell$, the quanta form a density
+$1/(v_q\ell^3)$ per unit proper volume of the slices $\Sigma_X$, carried along the clock's flow
+\begin{equation}
+u^a=-g^{ab}\nabla_bX ,
+\label{eq:u}
+\end{equation}
+which by~\eqref{eq:unit} is a unit, future-pointing, geodesic and irrotational vector field normal to the slices.
+
+% =====================================================================================================
+\section{The flux identity}\label{sec:lemma}
+
+Let $\epsilon$ be the volume form of spacetime. The three-form $\omega=\iota_u\epsilon$ restricts on each slice $\Sigma_X$ to its proper
+volume form, since $u$ is the unit normal. It is the flux form of the current $u^a$: the clock volume that crosses an oriented
+hypersurface $\mathcal N$ is $\int_{\mathcal N}\omega$.
+
+\begin{lemma}[clock flux through a null hypersurface]\label{lem:flux}
+Let $X$ satisfy $g^{ab}\nabla_aX\nabla_bX=-N^2$ with $N>0$, let $u^a=-\nabla^aX/N$, and let $\mathcal N$ be a null hypersurface
+with cross-sections $S_X=\mathcal N\cap\Sigma_X$ and area form $\mu_X$. Then on $\mathcal N$
+\begin{equation}
+\iota_u\epsilon\big|_{\mathcal N}=\pm\,\frac{1}{N}\,dX\wedge\mu_X ,
+\label{eq:lemma}
+\end{equation}
+so the proper slice volume that crosses $\mathcal N$ between $X_1$ and $X_2$ is $\int_{X_1}^{X_2}dX\int_{S_X}\mu_X/N$. For a clock,
+$N=1$, the volume crossing per unit clock time is the area $A(X)$ of the cross-section, pointwise: $dV=dX\,dA$.
+\end{lemma}
+
+\begin{proof}
+Let $k$ be a future-directed null generator of $\mathcal N$. Since $u$ is timelike, $k\cdot u<0$, so $X$ increases along every
+generator ($k^a\nabla_aX=-N\,k\cdot u>0$) and $\mathcal N$ is foliated by the two-surfaces $S_X$. Take coordinates $(X,y^1,y^2)$ on
+$\mathcal N$ with $\partial_X=k/(k^a\nabla_aX)$ along the generators, and at a point an orthonormal pair $e_1,e_2$ tangent to $S_X$. Both
+are orthogonal to $k$ (every vector tangent to a null hypersurface is) and to $\nabla X$ (they are tangent to $\Sigma_X$). Complete
+$(k,e_1,e_2)$ by the null vector $l$ orthogonal to $e_1,e_2$ with $k\cdot l=-1$, and write $u=\alpha k+\beta l$, with no component
+along $e_i$ since $u\cdot e_i=0$. Then $\beta=-k\cdot u$ and
+\[
+\omega(\partial_X,e_1,e_2)=\frac{\epsilon(u,k,e_1,e_2)}{k^a\nabla_aX}=\frac{\beta\,\epsilon(l,k,e_1,e_2)}{N\beta}=\pm\frac1N ,
+\]
+because $\epsilon(l,k,e_1,e_2)=\pm1$ for a null basis normalised by $k\cdot l=-1$ and orthonormal $e_i$. Hence
+$\omega|_{\mathcal N}=\pm N^{-1}dX\wedge\mu_X$.
+\end{proof}
+
+\begin{remark}
+The content is elementary. In the local rest frame of a clock observer a null surface moves at the speed of light, so in a proper time
+$d\tau$ it sweeps a proper volume $c\,d\tau\,dA$; the unit norm makes the clock time equal to the proper time of the observers whose
+slices are being counted, which is what turns this into an identity with no Lorentz factor. The same reasoning is the ``river model''
+of Hamilton and Lisle, in which space flows into a black hole at the escape velocity and reaches the speed of light at the
+horizon~\cite{HamiltonLisle2008}. What the lemma adds is that the statement is exact, covariant and local; that it holds for every null
+hypersurface (horizons of any kind, light cones, light fronts) and every clock of unit norm, not only for the Painlevé--Gullstrand
+clock~\cite{Painleve1921,Gullstrand1922}; and that it fails, by the factor $1/N$, as soon as the norm is not one.
+\end{remark}
+
+The lemma does not require stationarity or symmetry. It only requires that the clock is regular where it crosses $\mathcal N$. For an
+event horizon or a local Rindler horizon, this means a congruence of free-falling observers that crosses the horizon, which always
+exists locally.
+
+\begin{corollary}[explicit horizons]\label{cor:examples}
+The clock volume crossing the horizon per unit clock time equals the horizon area in the following cases (checked symbolically, see
+Appendix~\ref{app:checks}):
+\begin{enumerate}
+\item every static spherically symmetric metric $ds^2=-f\,dt^2+dr^2/f+r^2d\Omega^2$ and every root of $f$ (Schwarzschild,
+  Reissner--Nordström inner and outer horizons, Schwarzschild--de Sitter, de Sitter), with the clock $X=Et+\psi(r)$ of free-fall
+  energy $E$, for which $u^r=-\sqrt{E^2-f}$ and $\sqrt{-g}=r^2\sin\theta/E$ in the coordinates $(X,r,\theta,\phi)$; the flux
+  $4\pi r^2\sqrt{E^2-f}/E$ equals $4\pi r_h^2$ at $f=0$ for every $E$;
+\item every Kerr--Newman black hole, with Doran's clock~\cite{Doran2000}, the proper time of observers falling from rest at infinity
+  with zero angular momentum. In Doran's coordinates $g^{tt}=-1$, $\sqrt{-g}=\rho^2\sin\theta$ with $\rho^2=r^2+a^2\cos^2\theta$, and
+  \begin{equation}
+  u^r=-\frac{\sqrt{(2Mr-Q^2)(r^2+a^2)}}{\rho^2},\qquad \sqrt{-g}\,|u^r|=\sin\theta\,\sqrt{(2Mr-Q^2)(r^2+a^2)} .
+  \label{eq:kn}
+  \end{equation}
+  The dependence on $\theta$ through $\rho$ cancels, and at $r_+$, where $r_+^2+a^2=2Mr_+-Q^2$, the flux is $4\pi(r_+^2+a^2)=A$.
+\end{enumerate}
+\end{corollary}
+
+The Kerr--Newman case is a non-trivial check of the lemma: the slices of Doran's clock are not flat (Kerr has no conformally flat
+slicing), $u^r$ depends on the angle, and the identity holds only after the exact cancellation in~\eqref{eq:kn}. The independence of
+$E$ in the static case shows that the result is a property of the unit norm and not of a particular family of observers.
+
+% =====================================================================================================
+\section{Horizon entropy and a time quantum}\label{sec:quantum}
+
+With the quanta of Section~\ref{sec:setup}, Lemma~\ref{lem:flux} gives the number of quanta that cross a null surface of area $A$ in a
+clock interval $\tau$:
+\begin{equation}
+\mathcal N_\tau=\frac{A\,c\,\tau}{v_q\,\ell^3} .
+\label{eq:count}
+\end{equation}
+This is a count, not yet an entropy. We state the link as a hypothesis.
+
+\begin{hypothesis}[counting]\label{hyp:count}
+The entropy of a horizon is the number of quanta of volume that cross it in one fixed clock interval $\tau_*$.
+\end{hypothesis}
+
+With~\eqref{eq:count}, the Bekenstein--Hawking value $S=A/4\ellP^2$ requires
+\begin{equation}
+\tau_*=\frac{v_q\,\ell^3}{4\,\ellP^2\,c}=\frac{\pi^2}{3}\,\frac{\ell^3}{\ellP^2\,c}
+\;\overset{\ell=\ellP}{=}\;\frac{\pi^2}{3}\,\tP\simeq1.77\times10^{-43}\ \text{s}.
+\label{eq:taustar}
+\end{equation}
+Because the lemma holds for every null surface, the \emph{same} $\tau_*$ gives the area law with the coefficient $1/4$ for every
+Kerr--Newman black hole, for de Sitter space and for every local Rindler horizon. The hypothesis does not derive the $1/4$, since
+$\tau_*$ is defined by it, but it replaces a coefficient that has to be explained separately for each kind of horizon by a single
+interval of clock time. We call $\tau_*$ the chronon of the clock.
+
+\paragraph{Newton's constant.} Jacobson derived the Einstein equation from the Clausius relation applied to all local Rindler horizons,
+assuming an entropy $\eta$ per unit area, and found $G=1/(4\hbar\eta)$~\cite{Jacobson1995}. Under Hypothesis~\ref{hyp:count}, the lemma
+gives $\eta=c\tau_*/(v_q\ell^3)$ for every local horizon, hence
+\begin{equation}
+G=\frac{v_q\,\ell^3\,c^2}{4\,\hbar\,\tau_*},\qquad\text{i.e.}\qquad \ellP^2=\frac{v_q\,\ell^3}{4\,c\,\tau_*}:
+\label{eq:newton}
+\end{equation}
+Newton's constant is the ratio of the quantum of volume to the quantum of time. The uniformity that Jacobson's argument needs, the same
+$\eta$ on every local horizon, is exactly what the lemma provides.
+
+\paragraph{The natural time quantum.} The construction contains one time scale without further input: the clock time in which a
+three-quantum sweeps out a four-quantum, $v_4\ell^4=v_q\ell^3\,c\,\tau_q$, that is
+\begin{equation}
+\tau_q=\frac{v_4}{v_q}\,\frac{\ell}{c}=\frac{2\ell}{c}.
+\label{eq:tauq}
+\end{equation}
+With $\tau=\tau_q$ and $\ell=\ellP$, the count~\eqref{eq:count} is $(6/\pi^2)\,S_{\rm BH}$ for every horizon. In general
+\begin{equation}
+\frac{\tau_*}{\tau_q}=\frac{\pi^2}{6}\Big(\frac{\ell}{\ellP}\Big)^2 .
+\label{eq:ratio}
+\end{equation}
+The number $\zeta(2)=\pi^2/6$ is thus the whole gap between the natural time quantum of the construction and the one that gives the
+$1/4$, if the length unit of the quanta is the Planck length. If it is the reduced Planck length $\sqrt{8\pi}\,\ellP$, the ratio is
+$41.3$ and nothing in the construction accounts for it. Two readings close the gap.
+
+\begin{enumerate}
+\item[(A)] \emph{A length unit.} With $\tau=\tau_q$, the entropy is $A/4\ellP^2$ if and only if $\ell=(\sqrt6/\pi)\,\ellP\simeq0.78\,\ellP$.
+  This is a statement about the scale of the Dirac operator, which the construction leaves free; it would have to be fixed by its
+  spectral action.
+\item[(B)] \emph{An arithmetic rule.} With $\ell=\ellP$, the gap is a density $6/\pi^2$ of the events that create quanta. This is the
+  subject of the next section.
+\end{enumerate}
+
+% =====================================================================================================
+\section{Coprime pairs of degrees}\label{sec:primitive}
+
+The number $6/\pi^2$ is the probability that two integers drawn uniformly from a large range are coprime~\cite{HardyWright}. In the
+construction of CCM the volume is quantised by the \emph{sum} of two degrees, so every region carries a pair of integers
+$(\deg Y_+,\deg Y_-)$, and a pair is either primitive ($\gcd=1$) or $d$ times a primitive pair. Up to homotopy, a pair with common factor
+$d$ is a pair that factors through one common map of degree $d$: maps $M\to S^4$ are classified by their degree (Hopf), and degrees
+multiply under composition, so $(dm,dn)$ is realised by $(g_+\circ h,\,g_-\circ h)$ with $\deg h=d$, $\deg g_+=m$, $\deg g_-=n$. The
+distinction between a new quantum and a multiple cover of an old one is therefore natural in the construction. It is also the
+distinction that decides, in string theory, whether a $(p,q)$ string is a single bound state ($\gcd(p,q)=1$) or a collection of strings
+~\cite{Schwarz1995,Witten1996}, and the gcd of the charges controls the arithmetic of black hole microstate degeneracies beyond leading
+order~\cite{Sen2009}.
+
+\begin{conjecture}[primitive creation]\label{conj:primitive}
+A four-cell creates a quantum of three-volume if and only if its pair of degrees is primitive.
+\end{conjecture}
+
+If the pairs are uniformly distributed, the density of creation events is $6/\pi^2$ per four-quantum, the effective clock time per
+created quantum is $\tau_q\cdot\pi^2/6=\tau_*$, and with $\ell=\ellP$ the count through every horizon is exactly $A/4\ellP^2$. The script
+gives a coprime density of $0.60799$ over $[-2000,2000]^2$, against $6/\pi^2=0.60793$.
+
+\paragraph{The rule cannot act at the scale of one quantum.} A cell of a single four-quantum carries $(1,0)$ or $(0,1)$, which is always
+primitive, and then the count is $(6/\pi^2)S_{\rm BH}$. For a cell of $w$ quanta split uniformly as $(k,w-k)$, $k=0,\dots,w$, the
+primitive fraction is $\varphi(w)/(w+1)$ for $w\ge2$, with $\varphi$ Euler's function. Weighting by volume over cells of $1$ to $W$
+quanta, the fraction of the four-volume that creates quanta is
+\begin{center}
+\begin{tabular}{lccccccc}
+\toprule
+$W$ & 1 & 2 & 5 & 10 & 100 & $10^3$ & $10^4$\\
+fraction & 1 & 0.556 & 0.540 & 0.503 & 0.591 & 0.607 & 0.608\\
+\bottomrule
+\end{tabular}
+\end{center}
+and reaches $6/\pi^2$ only for cells of $\gtrsim10^3$ quanta, of linear size $(10^3v_4)^{1/4}\ell\simeq13\,\ell$. Conjecture~\ref{conj:primitive}
+is therefore a statement about a coarse-grained scale: it gives the $1/4$ only if, above about ten Planck lengths, the two degrees of a
+region are statistically independent. If they remain correlated at all scales, it fails.
+
+% =====================================================================================================
+\section{Relation to earlier work}\label{sec:literature}
+
+\paragraph{Chronons.} The name is old. Lévi proposed in 1927 a ``chronon'' as the unit of a discontinuous time~\cite{Levi1927}.
+Caldirola introduced a chronon of order $10^{-23}$\,s, the time light takes to cross the classical electron radius, to regularise the
+classical equation of motion of the electron~\cite{Caldirola1956}; Farias and Recami extended it to quantum mechanics~\cite{FariasRecami1997}.
+These are properties of the electron and have no relation to gravity or horizons. The interval $\tau_*$ shares only the name: it is a
+quantum of the time of a field, with a value fixed by~\eqref{eq:taustar}, and its role is the entropy of horizons.
+
+\paragraph{Horizons as flows.} The picture of space falling through the horizon at the speed of light goes back to the
+Painlevé--Gullstrand coordinates~\cite{Painleve1921,Gullstrand1922} and was made into the river model by Hamilton and
+Lisle~\cite{HamiltonLisle2008}; Doran extended the free-fall coordinates to Kerr~\cite{Doran2000}. Padmanabhan's holographic
+equipartition counts surface degrees of freedom $A/\ellP^2$ on horizons and relates cosmic expansion to their departure from
+equipartition~\cite{Padmanabhan2012}. We have not found the exact flux statement of Lemma~\ref{lem:flux}, or its use to count quanta of
+volume, in this literature.
+
+\paragraph{Causal links.} The closest earlier result is the counting of causal links across a horizon in causal set theory. Dou and Sorkin
+counted the links between elements outside the horizon in the past of a null hypersurface and elements inside in its future, and found
+in the two-dimensional reduction an expected number $\pi^2/6$, the same for a black hole in equilibrium and for one formed by a null
+shell; the four-dimensional coefficient was left as a number of order one~\cite{DouSorkin2003}. There the $\pi^2/6$ comes from Poisson
+integrals of a random sprinkling, here from the arithmetic of degrees, and we do not know whether the two are related. Both approaches
+count elementary objects crossing a null surface, and in both the area law is kinematic once a discreteness scale is given.
+
+\paragraph{Other appearances of $\pi^2/6$.} The number enters the entropy flow of a one-dimensional bosonic channel through
+$\int_0^\infty-\ln(1-e^{-x})\,dx=\pi^2/6$, hence Pendry's bound~\cite{Pendry1983} and the observation of Bekenstein and Mayo that black
+holes emit like one-dimensional channels~\cite{BekensteinMayo2001}. These involve a temperature, which the flux identity does not. A
+recent proposal derives logarithmic corrections to black hole entropy from an arithmetic gas, where $6/\pi^2$ appears as a residue in
+the squarefree variant~\cite{JusufiAnand2026}.
+
+% =====================================================================================================
+\section{What is proved, what is assumed, and how it can fail}\label{sec:discussion}
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.2\textwidth}p{0.72\textwidth}@{}}
+\toprule
+\textbf{Proved} & For every unit-norm clock and every null hypersurface, the slice volume crossing per unit clock time equals the area of the
+cross-section (Lemma~\ref{lem:flux}); explicit for static horizons with clocks of any energy and for all Kerr--Newman black holes.\\
+\textbf{Equivalent} & Given quanta of volume $v_q\ell^3$ on the slices, $S=A/4\ellP^2$ for all horizons $\Leftrightarrow$ one clock interval
+$\tau_*=v_q\ell^3/(4\ellP^2c)$; with Jacobson's argument, $\ellP^2=v_q\ell^3/(4c\tau_*)$.\\
+\textbf{Assumed} & Hypothesis~\ref{hyp:count}: entropy counts quanta crossing in a fixed clock interval.\\
+\textbf{Conjectured} & $\ell=\ellP$ and primitive creation (Conjecture~\ref{conj:primitive}) on cells of $\gtrsim10^3$ quanta supply
+$\tau_*=\tau_q\pi^2/6$; or, alternatively, $\ell=(\sqrt6/\pi)\ellP$ with $\tau_q$.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The limitations are clear. The coarse-grained density of quanta used in~\eqref{eq:count} ignores the discreteness of the slices at the
+scale $\ell$; corrections of relative order $\ell^2/A$ are expected and would compete with the logarithmic corrections to the
+entropy. Hypothesis~\ref{hyp:count} is not derived from a dynamics of the quanta, and nothing in this paper explains why the entropy
+should count quanta crossing in a fixed interval rather than, for instance, the quanta inside. The identification of $\ell$ with $\ellP$
+is the crux of reading (B), and it is not made by the construction. Finally, the lemma counts the flux through any null surface, so the
+hypothesis assigns the area law to light cones and light fronts as well as to horizons; this is in line with the entanglement
+interpretation of the area law and with Jacobson's local horizons, but it means that the count does not by itself single out event
+horizons.
+
+The proposal can fail in definite ways. (i) If the spectral action of the construction fixes $\ell$ to a value other than $\ellP$ or
+$(\sqrt6/\pi)\ellP$, neither reading survives. (ii) If multiply wound pairs of degrees $(dm,dn)$ define genuinely new spectral data
+rather than $d$ copies of $(m,n)$, Conjecture~\ref{conj:primitive} has no basis; this can be decided by comparing the spectra of Dirac
+operators built from composite maps with direct sums. (iii) If the two degrees of a region are correlated at all scales, the density
+$6/\pi^2$ is never reached.
+
+% =====================================================================================================
+\section{Conclusion}
+
+A clock with unit gradient carries across every null hypersurface a volume equal to its area per unit clock time. This identity is
+exact and does not care what kind of horizon the surface is. In a theory where the slices of the clock are made of quanta of volume,
+as in the construction of Chamseddine, Connes and Mukhanov, the factor $1/4$ of every horizon is therefore one number: the clock
+interval in which the quanta that cross a horizon equal its entropy, $\tau_*=(\pi^2/3)\,\tP$ for quanta of Planck size. The
+construction's own time quantum falls short of it by exactly $\zeta(2)$, and the question of the $1/4$ becomes a question about the
+construction: what fixes the scale of its quanta, and are multiply wound pairs of degrees new quanta or copies?
+
+% =====================================================================================================
+\appendix
+\section{Checks}\label{app:checks}
+
+The script \texttt{clock\_flux\_checks.py} (Python 3, SymPy, NumPy), available at \url{https://github.com/hugohertault/clock-flux-horizon-entropy}, verifies:
+\begin{enumerate}
+\item the lemma in a local null frame, with random boosts of the slices, random null directions and random gradient norms $N$: the
+  volume per unit $X$ and unit area is $1/N$ to $6\times10^{-15}$ over $2000$ frames;
+\item the static horizons of Corollary~\ref{cor:examples} for $E=1/2,1,3$ (Schwarzschild; Reissner--Nordström with $Q=0.8M$, both
+  horizons; de Sitter), and the factor $1/N$ for a clock of norm $3/2$;
+\item for Kerr--Newman in Doran's coordinates: $g^{tt}=-1$, $\sqrt{-g}=\rho^2\sin\theta$, the cancellation~\eqref{eq:kn}, and the
+  flux equal to $A$ to $10^{-12}$ for $(a,Q)/M=(0.5,0)$, $(0.9,0.3)$, $(0.6,0.7)$, $(0.999,0)$;
+\item $\tau_*=\pi^2/3\,\tP$ and $\tau_*/\tau_q=\pi^2/6$ for $\ell=\ellP$, and $\tau_*=414.5\,\tP$, $\tau_*/\tau_q=41.3$ for
+  $\ell=\sqrt{8\pi}\,\ellP$;
+\item the coprime density, the volume-weighted primitive fractions of Section~\ref{sec:primitive}, and the size of a cell of $10^3$
+  four-quanta.
+\end{enumerate}
+All checks pass.
+
+% =====================================================================================================
+\begin{thebibliography}{99}\small
+\bibitem{Bekenstein1973} J.~D. Bekenstein, ``Black holes and entropy,'' Phys.\ Rev.\ D \textbf{7} (1973) 2333.
+\bibitem{Hawking1975} S.~W. Hawking, ``Particle creation by black holes,'' Commun.\ Math.\ Phys.\ \textbf{43} (1975) 199.
+\bibitem{GibbonsHawking1977} G.~W. Gibbons and S.~W. Hawking, ``Cosmological event horizons, thermodynamics, and particle creation,''
+  Phys.\ Rev.\ D \textbf{15} (1977) 2738.
+\bibitem{Jacobson1995} T.~Jacobson, ``Thermodynamics of spacetime: the Einstein equation of state,'' Phys.\ Rev.\ Lett.\ \textbf{75}
+  (1995) 1260, arXiv:gr-qc/9504004.
+\bibitem{StromingerVafa1996} A.~Strominger and C.~Vafa, ``Microscopic origin of the Bekenstein--Hawking entropy,'' Phys.\ Lett.\ B
+  \textbf{379} (1996) 99, arXiv:hep-th/9601029.
+\bibitem{ChamseddineMukhanov2013} A.~H. Chamseddine and V.~Mukhanov, ``Mimetic dark matter,'' JHEP \textbf{11} (2013) 135,
+  arXiv:1308.5410.
+\bibitem{Chamseddine2014mimetic} A.~H. Chamseddine, V.~Mukhanov and A.~Vikman, ``Cosmology with mimetic matter,'' JCAP \textbf{06}
+  (2014) 017, arXiv:1403.3961.
+\bibitem{BrownKuchar1995} J.~D. Brown and K.~V. Kucha\v{r}, ``Dust as a standard of space and time in canonical quantum gravity,''
+  Phys.\ Rev.\ D \textbf{51} (1995) 5600, arXiv:gr-qc/9409001.
+\bibitem{CCMprl} A.~H. Chamseddine, A.~Connes and V.~Mukhanov, ``Quanta of geometry: noncommutative aspects,'' Phys.\ Rev.\ Lett.\
+  \textbf{114} (2015) 091302, arXiv:1409.2471.
+\bibitem{CCMjhep} A.~H. Chamseddine, A.~Connes and V.~Mukhanov, ``Geometry and the quantum: basics,'' JHEP \textbf{12} (2014) 098,
+  arXiv:1411.0977.
+\bibitem{HamiltonLisle2008} A.~J.~S. Hamilton and J.~P. Lisle, ``The river model of black holes,'' Am.\ J.\ Phys.\ \textbf{76} (2008)
+  519, arXiv:gr-qc/0411060.
+\bibitem{Painleve1921} P.~Painlevé, ``La mécanique classique et la théorie de la relativité,'' C.\ R.\ Acad.\ Sci.\ Paris \textbf{173}
+  (1921) 677.
+\bibitem{Gullstrand1922} A.~Gullstrand, ``Allgemeine Lösung des statischen Einkörperproblems in der Einsteinschen
+  Gravitationstheorie,'' Ark.\ Mat.\ Astron.\ Fys.\ \textbf{16} (1922) 1.
+\bibitem{Doran2000} C.~Doran, ``A new form of the Kerr solution,'' Phys.\ Rev.\ D \textbf{61} (2000) 067503, arXiv:gr-qc/9910099.
+\bibitem{HardyWright} G.~H. Hardy and E.~M. Wright, \emph{An Introduction to the Theory of Numbers}, 6th ed., Oxford University Press
+  (2008), Thm.~332.
+\bibitem{Schwarz1995} J.~H. Schwarz, ``An SL(2,Z) multiplet of type IIB superstrings,'' Phys.\ Lett.\ B \textbf{360} (1995) 13,
+  arXiv:hep-th/9508143.
+\bibitem{Witten1996} E.~Witten, ``Bound states of strings and $p$-branes,'' Nucl.\ Phys.\ B \textbf{460} (1996) 335,
+  arXiv:hep-th/9510135.
+\bibitem{Sen2009} A.~Sen, ``Arithmetic of $\mathcal N=8$ black holes,'' JHEP \textbf{03} (2010) 081, arXiv:0908.0039.
+\bibitem{Levi1927} R.~Lévi, ``Théorie de l'action universelle et discontinue,'' J.\ Phys.\ Radium \textbf{8} (1927) 182.
+\bibitem{Caldirola1956} P.~Caldirola, ``A new model of classical electron,'' Nuovo Cimento \textbf{3}, Suppl.~2 (1956) 297.
+\bibitem{FariasRecami1997} R.~H.~A. Farias and E.~Recami, ``Introduction of a quantum of time (`chronon'), and its consequences for
+  quantum mechanics,'' arXiv:quant-ph/9706059; Adv.\ Imaging Electron Phys.\ \textbf{163} (2010) 33.
+\bibitem{Padmanabhan2012} T.~Padmanabhan, ``Emergence and expansion of cosmic space as due to the quest for holographic
+  equipartition,'' arXiv:1206.4916 (2012).
+\bibitem{DouSorkin2003} D.~Dou and R.~D. Sorkin, ``Black hole entropy as causal links,'' Found.\ Phys.\ \textbf{33} (2003) 279,
+  arXiv:gr-qc/0302009.
+\bibitem{Pendry1983} J.~B. Pendry, ``Quantum limits to the flow of information and entropy,'' J.\ Phys.\ A \textbf{16} (1983) 2161.
+\bibitem{BekensteinMayo2001} J.~D. Bekenstein and A.~E. Mayo, ``Black holes are one-dimensional,'' Gen.\ Rel.\ Grav.\ \textbf{33}
+  (2001) 2095, arXiv:gr-qc/0105055.
+\bibitem{JusufiAnand2026} K.~Jusufi and A.~Anand, ``From arithmetic spectra to a quantum-corrected black hole geometry,''
+  arXiv:2608.23528 (2026).
+\end{thebibliography}
+
+\end{document}
