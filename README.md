@@ -2,6 +2,10 @@
 
 Reproducibility repository for the paper by Hugo Hertault (2026).
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25091129.svg)](https://doi.org/10.5281/zenodo.25091129)
+
+The paper is archived on Zenodo: <https://doi.org/10.5281/zenodo.25091129> (DOI of all versions).
+
 **Summary.** For a scalar field $X$ with unit timelike gradient, $g^{ab}\nabla_aX\nabla_bX=-1$, the proper volume of the slices
 $X=$ const that crosses any null hypersurface, per unit $X$, equals the area of its cross-section, pointwise and exactly. Counted in
 the quanta of volume of Chamseddine, Connes and Mukhanov ($v_q=4\pi^2/3$ in units $\ell^3$), the Bekenstein–Hawking entropy of every
