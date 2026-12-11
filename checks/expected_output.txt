@@ -45,5 +45,13 @@ PASS primitive fraction tends to 6/pi^2 only for cells of >~ 10^3 quanta
 PASS a one-quantum cell, (1,0) or (0,1), is always primitive: coefficient 6/pi^2 of S, not 1/4
 PASS deg(g o h) = deg g * deg h: a pair (dm,dn) is realised by a common map of degree d followed by maps of degrees m,n
    a cell of 10^3 four-quanta has linear size (10^3 v4)^(1/4) = 12.7 l_P
+PASS cells of fixed w: f(9001) = 0.9998 (prime), f(30030) = 0.192 (primorial 2.3.5.7.11.13): no limit as w grows
+   Poisson cells of mean 10   : uniform splittings 0.5532, binomial splittings 0.6042
+   Poisson cells of mean 30   : uniform splittings 0.5884, binomial splittings 0.6082
+   Poisson cells of mean 100  : uniform splittings 0.6032, binomial splittings 0.6084
+   Poisson cells of mean 1000 : uniform splittings 0.6074, binomial splittings 0.6078
+PASS Poisson cells, uniform splittings: within 1% of 6/pi^2 from N ~ 100 on (0.6032 at N = 100)
+PASS Poisson cells, binomial splittings concentrated around w/2: within 1% of 6/pi^2 already at N = 10 (0.6042)
+   a cell of 10^2 four-quanta has linear size (10^2 v4)^(1/4) = 7.2 l_P
 
 ALL CHECKS PASS

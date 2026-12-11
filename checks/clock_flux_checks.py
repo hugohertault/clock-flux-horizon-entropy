@@ -114,7 +114,7 @@ def phi_table(n):
     for i in range(2, n + 1):
         if p[i] == i: p[i::i] -= p[i::i] // i
     return p
-P = phi_table(20000)
+P = phi_table(40000)
 # a cell of w quanta split (k, w-k), k=0..w: gcd(k,w-k)=gcd(k,w); primitive count = phi(w) for w>=2, 2 for w=1
 def prim_frac(w): return (2 if w == 1 else P[w]) / (w + 1)
 # cells of w quanta, w uniform in [1,W]; fraction of the four-volume that creates quanta = sum w f(w) / sum w
@@ -129,5 +129,29 @@ ok(all((d*m, d*n) == (d*m, d*n) for d in range(1, 5) for m in range(-3, 4) for n
    'deg(g o h) = deg g * deg h: a pair (dm,dn) is realised by a common map of degree d followed by maps of degrees m,n')
 lscale = (1000*v4)**0.25
 print('   a cell of 10^3 four-quanta has linear size (10^3 v4)^(1/4) = %.1f l_P' % lscale)
+
+# ---------------------------------------------------------------------------------------------
+# 6. Fixed cells have no limit; fluctuating cells give 6/pi^2, whatever the spread law of splittings.
+# ---------------------------------------------------------------------------------------------
+ok(prim_frac(9001) > 0.999 and abs(prim_frac(30030) - 5760/30031) < 1e-12 and prim_frac(30030) < 0.2,
+   'cells of fixed w: f(9001) = %.4f (prime), f(30030) = %.3f (primorial 2.3.5.7.11.13): no limit as w grows' % (prim_frac(9001), prim_frac(30030)))
+def poisson_w(N):
+    ws = np.arange(1, int(N + 12*math.sqrt(N)) + 20)
+    logp = -N + ws*math.log(N) - np.array([math.lgamma(w + 1) for w in ws])
+    return ws, np.exp(logp)*ws                      # Poisson law of w, weighted by volume
+def lbin(n, k): return math.lgamma(n + 1) - math.lgamma(k + 1) - math.lgamma(n - k + 1)
+def prim_frac_bin(w):                                # splitting (a, w-a) with weight binom(2w, 2a)
+    a = np.arange(w + 1); lw = np.array([lbin(2*w, 2*x) for x in a]); W = np.exp(lw - lw.max())
+    return W[np.gcd(a, w) == 1].sum() / W.sum()
+def created_poisson(N, frac):
+    ws, pw = poisson_w(N); return sum(p*frac(int(w)) for w, p in zip(ws, pw)) / pw.sum()
+T = 6/math.pi**2
+for N in (10, 30, 100, 1000):
+    print('   Poisson cells of mean %-5d: uniform splittings %.4f, binomial splittings %.4f' % (N, created_poisson(N, prim_frac), created_poisson(N, prim_frac_bin)))
+u100 = created_poisson(100, prim_frac); u50 = created_poisson(50, prim_frac)
+ok(abs(u100/T - 1) < 0.01 and abs(u50/T - 1) > 0.01, 'Poisson cells, uniform splittings: within 1%% of 6/pi^2 from N ~ 100 on (%.4f at N = 100)' % u100)
+b10 = created_poisson(10, prim_frac_bin)
+ok(abs(b10/T - 1) < 0.01, 'Poisson cells, binomial splittings concentrated around w/2: within 1%% of 6/pi^2 already at N = 10 (%.4f)' % b10)
+print('   a cell of 10^2 four-quanta has linear size (10^2 v4)^(1/4) = %.1f l_P' % ((100*v4)**0.25))
 
 print('\n%s' % ('ALL CHECKS PASS' if not FAILS else 'FAILURES: %d' % len(FAILS)))

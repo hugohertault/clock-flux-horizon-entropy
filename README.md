@@ -30,7 +30,8 @@ The script runs in about a minute and prints `PASS` or `FAIL` for each check, th
 2. Schwarzschild, Reissner–Nordström (both horizons) and de Sitter horizons with clocks of free-fall energy $E=1/2,1,3$;
 3. Kerr–Newman in Doran's coordinates: $g^{tt}=-1$, $\sqrt{-g}=\rho^2\sin\theta$, exact cancellation of the angular dependence, flux $=A$;
 4. the values of $\tau_*$ and $\tau_*/\tau_q$ for $\ell=\ell_P$ and $\ell=\sqrt{8\pi}\,\ell_P$;
-5. the density of coprime pairs, the primitive fraction of cells of $w$ quanta, and the scale ($\gtrsim10^3$ quanta) at which it reaches $6/\pi^2$.
+5. the density of coprime pairs, the primitive fraction of cells of $w$ quanta, and the scale ($\gtrsim10^3$ quanta) at which uniform cells reach $6/\pi^2$;
+6. the absence of a limit for cells of fixed size, and the created fractions of Poisson cells with uniform and binomial splittings (within 1% of $6/\pi^2$ from about $10^2$ quanta, and from about $10$ quanta for splittings concentrated around half the volume).
 
 ## Building the paper
 
