@@ -52,6 +52,7 @@ PASS cells of fixed w: f(9001) = 0.9998 (prime), f(30030) = 0.192 (primorial 2.3
    Poisson cells of mean 1000 : uniform splittings 0.6074, binomial splittings 0.6078
 PASS Poisson cells, uniform splittings: within 1% of 6/pi^2 from N ~ 100 on (0.6032 at N = 100)
 PASS Poisson cells, binomial splittings concentrated around w/2: within 1% of 6/pi^2 already at N = 10 (0.6042)
+PASS cells of fixed w with binomial splittings: f(38) = 0.318 (w = 2.19: the likeliest splitting (19,19) is not primitive; phi(w)/w = 0.474), f(37) = 1.000: no limit either, the fluctuation of w is needed
    a cell of 10^2 four-quanta has linear size (10^2 v4)^(1/4) = 7.2 l_P
 
 ALL CHECKS PASS

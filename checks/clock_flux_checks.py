@@ -131,7 +131,7 @@ lscale = (1000*v4)**0.25
 print('   a cell of 10^3 four-quanta has linear size (10^3 v4)^(1/4) = %.1f l_P' % lscale)
 
 # ---------------------------------------------------------------------------------------------
-# 6. Fixed cells have no limit; fluctuating cells give 6/pi^2, whatever the spread law of splittings.
+# 6. Fixed cells have no limit; fluctuating cells give 6/pi^2, for uniform and for concentrated splittings.
 # ---------------------------------------------------------------------------------------------
 ok(prim_frac(9001) > 0.999 and abs(prim_frac(30030) - 5760/30031) < 1e-12 and prim_frac(30030) < 0.2,
    'cells of fixed w: f(9001) = %.4f (prime), f(30030) = %.3f (primorial 2.3.5.7.11.13): no limit as w grows' % (prim_frac(9001), prim_frac(30030)))
@@ -152,6 +152,9 @@ u100 = created_poisson(100, prim_frac); u50 = created_poisson(50, prim_frac)
 ok(abs(u100/T - 1) < 0.01 and abs(u50/T - 1) > 0.01, 'Poisson cells, uniform splittings: within 1%% of 6/pi^2 from N ~ 100 on (%.4f at N = 100)' % u100)
 b10 = created_poisson(10, prim_frac_bin)
 ok(abs(b10/T - 1) < 0.01, 'Poisson cells, binomial splittings concentrated around w/2: within 1%% of 6/pi^2 already at N = 10 (%.4f)' % b10)
+ok(prim_frac_bin(38) < 0.33 and abs(prim_frac_bin(37) - 1) < 1e-6 and abs(P[38]/38 - 18/38) < 1e-12,
+   'cells of fixed w with binomial splittings: f(38) = %.3f (w = 2.19: the likeliest splitting (19,19) is not primitive; phi(w)/w = %.3f), '
+   'f(37) = %.3f: no limit either, the fluctuation of w is needed' % (prim_frac_bin(38), 18/38, prim_frac_bin(37)))
 print('   a cell of 10^2 four-quanta has linear size (10^2 v4)^(1/4) = %.1f l_P' % ((100*v4)**0.25))
 
 print('\n%s' % ('ALL CHECKS PASS' if not FAILS else 'FAILURES: %d' % len(FAILS)))
