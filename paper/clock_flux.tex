@@ -40,7 +40,8 @@ $\tau_*=v_q\ell^3/(4\ellP^2c)$, equal to $(\pi^2/3)\,\tP$ if $\ell=\ellP$: the f
 relation between a quantum of volume and a quantum of time, and Jacobson's argument turns it into an expression of Newton's constant.
 The construction has a natural time quantum, $\tau_q=v_4\ell/(v_qc)=2\ell/c$, and $\tau_*/\tau_q=(\pi^2/6)(\ell/\ellP)^2$. We discuss
 the two ways in which $\zeta(2)$ can be absorbed: a length unit $\ell=(\sqrt6/\pi)\,\ellP$, or $\ell=\ellP$ together with a rule by
-which only cells with coprime pairs of degrees create quanta, a rule that works only on cells of about $10^3$ quanta. We relate the
+which only cells with coprime pairs of degrees create quanta, a rule that cannot act at the scale of one quantum but gives $6/\pi^2$ on
+cells of a few quantum lengths whose number of quanta fluctuates, whether or not the two degrees decorrelate. We relate the
 result to the river model of horizons, to causal-link counting, where Dou and Sorkin found the same number $\pi^2/6$, and to earlier
 notions of a ``chronon''. Every number is checked by a script provided with the paper.
 \end{abstract}
@@ -268,17 +269,23 @@ fraction & 1 & 0.556 & 0.540 & 0.503 & 0.591 & 0.607 & 0.608\\
 \bottomrule
 \end{tabular}
 \end{center}
-and reaches $6/\pi^2$ only for cells of $\gtrsim10^3$ quanta, of linear size $(10^3v_4)^{1/4}\ell\simeq13\,\ell$. Conjecture~\ref{conj:primitive}
-is therefore a statement about a coarse-grained scale: it gives the $1/4$ only if, above about ten Planck lengths, the two degrees of a
-region are statistically independent. If they remain correlated at all scales, it fails.
+and reaches $6/\pi^2$ only for cells of $\gtrsim10^3$ quanta, of linear size $(10^3v_4)^{1/4}\ell\simeq13\,\ell$. This average over
+uniform cells is, however, not the relevant one. For cells of exactly $w$ quanta the primitive fraction has no limit as $w$ grows; what
+tends to $6/\pi^2$ is its average over cells whose number of quanta fluctuates, with an error set by the width of the fluctuations, and
+Poisson cells reach it to one per cent at about a hundred quanta~\cite{HertaultBook4}. Lattice simulations of the two maps under the
+constraint, in two and in four dimensions~\cite{HertaultBook4}, show more: the two degrees of a region never decorrelate, the splittings
+of a volume between them are not uniform but cluster around half the volume, and the primitive fraction nevertheless reaches a plateau at
+$6/\pi^2$ from a few quantum lengths on, between about $1.5$ and $3$ in four dimensions, because the rule sees a splitting only modulo
+small primes. Conjecture~\ref{conj:primitive} is therefore a statement about a coarse-grained scale of a few quantum lengths, and its
+arithmetic side does not require the two degrees to be independent.
 
-\paragraph{What the decorrelation would fix.} The two readings of the result separate cleanly. The \emph{form} of the gravitational
+\paragraph{What the primitive rule would fix.} The two readings of the result separate cleanly. The \emph{form} of the gravitational
 dynamics does not depend on the pairs: Lemma~\ref{lem:flux} makes the count the same on every local horizon, which is the uniformity
 Jacobson's argument needs to obtain the Einstein equation. The \emph{strength} of gravity does: by~\eqref{eq:newton}, Newton's constant
 is fixed by $\tau_*$, and under Conjecture~\ref{conj:primitive}, with $\ell=\ellP$, $\tau_*$ is fixed by the density of primitive pairs,
-which reaches $6/\pi^2$ only if the two degrees of a region decorrelate above about ten Planck lengths. In this reading, the value of $G$
-in units of the quanta measures how independent the two maps $Y_+$ and $Y_-$ are on large scales; if they stayed correlated at all
-scales, the entropy would be $(6/\pi^2)\,A/4\ellP^2$ instead.
+which is $6/\pi^2$ on every coarse-graining scale above a few quantum lengths. In this reading the value of $G$ in units of the quanta
+is arithmetic: it is set by $\zeta(2)$, and the coarse-graining scale drops out. If the rule acted cell by cell at the scale of one
+quantum, the entropy would be $(6/\pi^2)\,A/4\ellP^2$ instead.
 
 % =====================================================================================================
 \section{Relation to earlier work}\label{sec:literature}
@@ -321,7 +328,7 @@ cross-section (Lemma~\ref{lem:flux}); explicit for static horizons with clocks o
 \textbf{Equivalent} & Given quanta of volume $v_q\ell^3$ on the slices, $S=A/4\ellP^2$ for all horizons $\Leftrightarrow$ one clock interval
 $\tau_*=v_q\ell^3/(4\ellP^2c)$; with Jacobson's argument, $\ellP^2=v_q\ell^3/(4c\tau_*)$.\\
 \textbf{Assumed} & Hypothesis~\ref{hyp:count}: entropy counts quanta crossing in a fixed clock interval.\\
-\textbf{Conjectured} & $\ell=\ellP$ and primitive creation (Conjecture~\ref{conj:primitive}) on cells of $\gtrsim10^3$ quanta supply
+\textbf{Conjectured} & $\ell=\ellP$ and primitive creation (Conjecture~\ref{conj:primitive}) on fluctuating cells of a few quantum lengths supply
 $\tau_*=\tau_q\pi^2/6$; or, alternatively, $\ell=(\sqrt6/\pi)\ellP$ with $\tau_q$.\\
 \bottomrule
 \end{tabular}
@@ -339,8 +346,9 @@ horizons.
 The proposal can fail in definite ways. (i) If the spectral action of the construction fixes $\ell$ to a value other than $\ellP$ or
 $(\sqrt6/\pi)\ellP$, neither reading survives. (ii) If multiply wound pairs of degrees $(dm,dn)$ define genuinely new spectral data
 rather than $d$ copies of $(m,n)$, Conjecture~\ref{conj:primitive} has no basis; this can be decided by comparing the spectra of Dirac
-operators built from composite maps with direct sums. (iii) If the two degrees of a region are correlated at all scales, the density
-$6/\pi^2$ is never reached.
+operators built from composite maps with direct sums. (iii) If, in the dynamics of the construction, the number of quanta per cell does not
+fluctuate, or the splittings of a volume concentrate on a few values, the density $6/\pi^2$ is not reached; in the only dynamics simulated
+so far, two sigma models under the constraint, it is~\cite{HertaultBook4}.
 
 % =====================================================================================================
 \section{Conclusion}
@@ -418,6 +426,8 @@ All checks pass.
   (2001) 2095, arXiv:gr-qc/0105055.
 \bibitem{JusufiAnand2026} K.~Jusufi and A.~Anand, ``From arithmetic spectra to a quantum-corrected black hole geometry,''
   arXiv:2608.23528 (2026).
+\bibitem{HertaultBook4} H.~Hertault, \emph{Dark Geometry, Book Four: Quanta of Space. The Conformal Factor in Geometry, Spectra and
+Arithmetic} (2026), Chapters~9 and~10.
 \end{thebibliography}
 
 \end{document}
